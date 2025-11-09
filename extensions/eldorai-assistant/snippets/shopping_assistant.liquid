@@ -1,0 +1,59 @@
+<script src="{{ 'shopping-assistant.js' | asset_url }}" defer></script> 
+<div style="width:100%;height:100%;display:flex;flex-direction:column;" id="shopping-assistant-root"></div>
+
+<script>
+  // Make Shopify data available to the React app
+  window.SHOPIFY_ASSISTANT_DATA = {
+    shop: {
+      name: {{ shop.name | json }},
+      domain: {{ shop.domain | json }},
+      currency: {{ shop.currency | json }},
+      moneyFormat: {{ shop.money_format | json }}
+    },
+    cart: {
+      itemCount: {{ cart.item_count }},
+      totalPrice: {{ cart.total_price }},
+      items: {{ cart.items | json }}
+    },
+    {% if customer %}
+    customer: {
+      id: {{ customer.id }},
+      email: {{ customer.email | json }},
+      firstName: {{ customer.first_name | json }},
+      lastName: {{ customer.last_name | json }},
+      ordersCount: {{ customer.orders_count }}
+    },
+    {% else %}
+    customer: null,
+    {% endif %}
+    page: {
+      type: {{ request.page_type | json }},
+      template: {{ template | json }}
+    },
+    {% if product %}
+    product: {
+      id: {{ product.id }},
+      title: {{ product.title | json }},
+      handle: {{ product.handle | json }},
+      price: {{ product.price }},
+      available: {{ product.available }},
+      variants: {{ product.variants | json }}
+    },
+    {% endif %}
+    routes: {
+      root: {{ routes.root_url | json }},
+      cart: {{ routes.cart_url | json }},
+      cartAdd: {{ routes.cart_add_url | json }},
+      search: {{ routes.search_url | json }},
+      account: {{ routes.account_url | json }}
+    },
+
+    pageSize: {
+      innerWidth: window.innerWidth,
+      outerWidth: window.outerWidth,
+      innerHeight: window.innerHeight,
+      outerHeight: window.outerHeight,
+
+    }
+  };
+</script>

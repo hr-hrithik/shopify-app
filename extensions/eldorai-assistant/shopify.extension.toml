@@ -1,0 +1,21 @@
+# Learn more about configuring your theme app extension:
+# https://shopify.dev/docs/apps/online-store/theme-app-extensions/configuration
+
+api_version = "2024-10"
+
+[[extensions]]
+uid = "d1eb35fd-a14c-dd09-30eb-ebf20fb4ef4d61e53aa4"
+type = "theme"
+name = "Shopping Assistant"
+handle = "shopping-assistant"
+
+[extensions.settings]
+  [[extensions.settings.blocks]]
+  type = "app-embed"
+  name = "Shopping Assistant (Global)"
+  target = "body"
+  
+  [[extensions.settings.blocks]]
+  type = "shopping-assistant"
+  name = "Shopping Assistant"
+  target = "body"

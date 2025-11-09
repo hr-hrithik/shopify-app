@@ -1,0 +1,34 @@
+@import "tailwindcss";
+@import "tailwind-scrollbar-hide/v4";
+
+:host,
+:root {
+  --background: #e2e2e2;
+  --foreground: #171717;
+  --textLightgray: #8c8d93;
+}
+
+@theme {
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-textLightgray: #71717a;
+  --color-textGray: #212529;
+  --color-textRed: #e53f3c;
+  --color-background: #fafafa;
+  --color-chatboardBackground: #ffffff;
+  --color-chatResultsBackground: #ffffff;
+  --color-borderGray: #e4e4e7;
+  --color-userMessageBackground: #ffffff;
+  --color-assistantMessageBackground: #ffffff;
+  --color-ratingYellow: #ffa629;
+  --color-selected: #000000;
+  --color-unselected: #71717a;
+  --background: #e2e2e2;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
